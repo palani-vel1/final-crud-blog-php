@@ -36,7 +36,7 @@ if(isset($_POST['update'])) {
 
         if($stmt->execute()) {
 
-            header("Location: index.php");
+            header("Location: posts.php");
         }
     }
 }

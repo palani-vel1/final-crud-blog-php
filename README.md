@@ -1,27 +1,29 @@
-# Modern CRUD Blog Application
+# 📝 CRUD Blog Application (PHP + MySQL)
 
-A modern CRUD Blog Application built using PHP and MySQL with authentication, search, pagination, and dark dashboard UI.
+A simple and beginner-friendly Blog Application built using **PHP, MySQL, HTML, CSS**.  
+This project allows users to create, read, update, and delete blog posts with a clean dashboard UI.
 
-## Features
+---
 
-- User Registration & Login
-- Create Post
-- Read Posts
-- Update Posts
-- Delete Posts
-- Pagination
-- Search Functionality
-- Modern Dark Dashboard UI
-- Responsive Design
+## 🚀 Features
 
-## Technologies Used
+- 🆕 Create new blog posts
+- 📖 View all blog posts
+- ✏️ Edit existing posts
+- ❌ Delete posts
+- 🎨 Simple and clean UI using CSS
+- 📊 Admin-style dashboard layout
+- 💾 MySQL database integration
 
-- PHP
-- MySQL
-- HTML
-- CSS
-- XAMPP
+---
 
-## Author
+## 🛠️ Tech Stack
 
-Palani Vel
+- Frontend: HTML, CSS
+- Backend: PHP
+- Database: MySQL
+- Server: XAMPP (Apache + MySQL)
+
+---
+
+## 📁 Project Structure

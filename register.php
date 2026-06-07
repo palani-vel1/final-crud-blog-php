@@ -1,81 +1,195 @@
 <?php
+session_start();
 include 'db.php';
 
 $message = "";
 
-if(isset($_POST['register'])) {
+if(isset($_POST['register'])){
 
     $username = trim($_POST['username']);
     $password = trim($_POST['password']);
 
-    if(empty($username) || empty($password)) {
+    // Validation
+    if(empty($username) || empty($password)){
 
-        $message = "All fields are required!";
+        $message = "Please fill all fields!";
 
-    } elseif(strlen($password) < 6) {
+    }
+    elseif(strlen($password) < 6){
 
-        $message = "Password must be at least 6 characters.";
+        $message = "Password must be at least 6 characters!";
 
-    } else {
+    }
+    else{
 
+        // Hash Password
         $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
+        // Default role
         $role = "user";
 
+        // Prepared Statement
         $stmt = $conn->prepare("INSERT INTO users(username, password, role) VALUES (?, ?, ?)");
 
         $stmt->bind_param("sss", $username, $hashed_password, $role);
 
-        if($stmt->execute()) {
+        if($stmt->execute()){
 
-            $message = "Registration Successful!";
+            $message = "✅ Registration Successful! Redirecting to Login...";
+
+            // Redirect after 2 seconds
+            echo "
+            <script>
+                setTimeout(function(){
+                    window.location.href='login.php';
+                },2000);
+            </script>
+            ";
 
         } else {
 
-            $message = "Username already exists!";
+            $message = "❌ Username already exists!";
         }
     }
 }
 ?>
 
-<link rel="stylesheet" href="style.css">
+<!DOCTYPE html>
+<html lang="en">
 
-<div class="main">
+<head>
 
-<div class="card">
+<meta charset="UTF-8">
 
-<h1>🚀 Register</h1>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<br>
+<title>Register</title>
 
-<?php
-if($message != "") {
-    echo "<div class='success'>$message</div>";
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
 }
-?>
 
-<form method="POST">
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+}
 
-<input type="text"
-name="username"
-placeholder="Enter Username"
-required
-minlength="3"
-maxlength="20">
+.container{
+    width:400px;
+    padding:40px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+    color:white;
+}
 
-<input type="password"
-name="password"
-placeholder="Enter Password"
-required
-minlength="6"
-maxlength="20">
+h1{
+    text-align:center;
+    margin-bottom:25px;
+}
 
-<button type="submit" name="register">
-Register
-</button>
+.message{
+    text-align:center;
+    margin-bottom:15px;
+    color:#00ffb3;
+}
 
-</form>
+input{
+    width:100%;
+    padding:14px;
+    margin:12px 0;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background:#00c6ff;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    opacity:0.9;
+}
+
+.login-link{
+    text-align:center;
+    margin-top:20px;
+}
+
+.login-link a{
+    color:#00c6ff;
+    text-decoration:none;
+}
+
+.login-link a:hover{
+    text-decoration:underline;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1> Create Account</h1>
+
+    <?php
+    if($message != ""){
+        echo "<div class='message'>$message</div>";
+    }
+    ?>
+
+    <form method="POST">
+
+        <input type="text"
+               name="username"
+               placeholder="Enter Username"
+               required
+               minlength="3"
+               maxlength="20">
+
+        <input type="password"
+               name="password"
+               placeholder="Enter Password"
+               required
+               minlength="6"
+               maxlength="20">
+
+        <button type="submit" name="register">
+            Register
+        </button>
+
+    </form>
+
+    <div class="login-link">
+        Already have an account?
+        <a href="login.php">Login</a>
+    </div>
 
 </div>
 
-</div>
+</body>
+
+</html>

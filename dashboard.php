@@ -53,7 +53,7 @@ $total_users = $user_data['total_users'];
 
     <a href="add_post.php">➕ Add Post</a>
 
-    <a href="index.php">📚 All Posts</a>
+    <a href="posts.php">📚 All Posts</a>
 
     <a href="logout.php">🚪 Logout</a>
 

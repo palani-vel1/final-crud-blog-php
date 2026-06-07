@@ -1,153 +1,106 @@
 <?php
-include 'db.php';
+session_start();
 
-$limit = 3;
+if(isset($_SESSION['user'])){
+    header("Location: dashboard.php");
+    exit();
+}
+?>
 
-$page = isset($_GET['page']) ? $_GET['page'] : 1;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRUD Blog App</title>
 
-$start = ($page - 1) * $limit;
+<style>
 
-/* SEARCH */
-
-$search = "";
-
-if(isset($_GET['search'])) {
-
-    $search = $_GET['search'];
-
-    $sql = "SELECT * FROM posts
-            WHERE title LIKE '%$search%'
-            OR content LIKE '%$search%'
-            LIMIT $start, $limit";
-
-} else {
-
-    $sql = "SELECT * FROM posts
-            LIMIT $start, $limit";
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
 }
 
-$result = $conn->query($sql);
-?>
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+}
 
-<link rel="stylesheet" href="style.css">
+.container{
+    width:400px;
+    padding:40px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+    text-align:center;
+}
 
-<div class="sidebar">
+h1{
+    margin-bottom:20px;
+}
 
-<div class="logo">
-    Blogify
-</div>
+p{
+    margin-bottom:30px;
+    color:#ddd;
+}
 
-<a href="dashboard.php">🏠 Dashboard</a>
+.btn{
+    display:block;
+    width:100%;
+    padding:14px;
+    margin:15px 0;
+    text-decoration:none;
+    color:white;
+    border-radius:10px;
+    font-size:18px;
+}
 
-<a href="add_post.php">➕ Add Post</a>
+.register{
+    background:#00c6ff;
+}
 
-<a href="index.php">📚 All Posts</a>
+.login{
+    background:#7f5af0;
+}
 
-<a href="logout.php">🚪 Logout</a>
+.footer{
+    margin-top:20px;
+    opacity:0.7;
+}
 
-</div>
+</style>
+</head>
 
-<div class="main">
+<body>
 
-<div class="topbar">
+<div class="container">
 
-<h1>All Blog Posts 📚</h1>
+<h1>  BLOG APP</h1>
 
-<p>Manage your content beautifully.</p>
+<p>
+Secure PHP & MySQL CRUD Application
+</p>
 
-</div>
-
-<!-- SEARCH BAR -->
-
-<div class="card">
-
-<form method="GET">
-
-<input type="text"
-name="search"
-placeholder="Search posts by title or content..."
-value="<?php echo $search; ?>">
-
-<button type="submit">
-🔍 Search
-</button>
-
-</form>
-
-</div>
-
-<?php
-if($result->num_rows > 0) {
-
-    while($row = $result->fetch_assoc()) {
-?>
-
-<div class="post">
-
-<h2><?php echo $row['title']; ?></h2>
-
-<p><?php echo $row['content']; ?></p>
-
-<div class="actions">
-
-<a href="edit_post.php?id=<?php echo $row['id']; ?>">
-✏️ Edit
+<a href="register.php" class="btn register">
+Create Account
 </a>
 
-<a href="delete_post.php?id=<?php echo $row['id']; ?>">
-🗑 Delete
+<a href="login.php" class="btn login">
+Login
 </a>
 
+<div class="footer">
+Developed by  Palani Vel 
 </div>
 
 </div>
 
-<?php
-    }
-
-} else {
-
-    echo "<div class='card'><h3>No posts found 😔</h3></div>";
-}
-
-/* PAGINATION */
-
-if(isset($_GET['search'])) {
-
-    $total_query = "SELECT COUNT(*) AS total
-                    FROM posts
-                    WHERE title LIKE '%$search%'
-                    OR content LIKE '%$search%'";
-
-} else {
-
-    $total_query = "SELECT COUNT(*) AS total
-                    FROM posts";
-}
-
-$total_result = $conn->query($total_query);
-
-$total_row = $total_result->fetch_assoc();
-
-$total_posts = $total_row['total'];
-
-$total_pages = ceil($total_posts / $limit);
-
-echo "<div class='pagination'>";
-
-for($i = 1; $i <= $total_pages; $i++) {
-
-    if(isset($_GET['search'])) {
-
-        echo "<a href='index.php?page=$i&search=$search'>$i</a>";
-
-    } else {
-
-        echo "<a href='index.php?page=$i'>$i</a>";
-    }
-}
-
-echo "</div>";
-?>
-
-</div>
+</body>
+</html>
